@@ -1,12 +1,12 @@
 workflows:
-  ios-testflight:
-    name: iOS → TestFlight
+  ios-development:
+    name: iOS → IPA (Development)
     instance_type: mac_mini_m2
     max_build_duration: 60
 
     environment:
       ios_signing:
-        distribution_type: app_store
+        distribution_type: development
         bundle_identifier: com.hamat.bikeguard
       vars:
         XCODE_WORKSPACE: ios/App/App.xcworkspace
@@ -35,23 +35,19 @@ workflows:
           cd ios/App
           pod install
 
-      - name: Set Xcode version
-        script: xcode-select -p
-
       - name: Build & archive
         script: |
           xcode-project use-profiles
           xcodebuild \
             -workspace "$XCODE_WORKSPACE" \
             -scheme "$XCODE_SCHEME" \
-            -configuration Release \
+            -configuration Debug \
             -archivePath build/App.xcarchive \
             archive \
             CODE_SIGN_STYLE=Manual
 
       - name: Export IPA
         script: |
-          xcode-project add-certificates
           xcodebuild \
             -exportArchive \
             -archivePath build/App.xcarchive \
@@ -60,13 +56,3 @@ workflows:
 
     artifacts:
       - build/ipa/*.ipa
-      - build/App.xcarchive
-
-    publishing:
-      app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
-        submit_to_testflight: true
-        beta_groups:
-          - Internal Testers
