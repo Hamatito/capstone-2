@@ -1,0 +1,396 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --armed-color: #e74c3c;
+  --disarmed-color: #27ae60;
+  --bg-color: #f4f6fb;
+  --card-bg: #ffffff;
+  --text-main: #1f2933;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #dbeafe, #e5e7eb 40%, #f3f4f6);
+  color: var(--text-main);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* SHARED UTIL */
+.hidden {
+  display: none;
+}
+
+/* AUTH (LOGIN / SIGNUP) */
+.auth-wrapper {
+  width: 100%;
+  max-width: 900px;
+}
+
+.auth-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 24px 24px 28px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+}
+
+.app-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.app-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.auth-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.auth-block h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.auth-block form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+input:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #93c5fd;
+}
+
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.1s ease-out,
+    background 0.15s ease-out;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 18px rgba(37, 99, 235, 0.35);
+}
+
+.btn.secondary {
+  background: #e5e7eb;
+  color: var(--text-main);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+.btn.small {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.error {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+/* APP (ARM/DISARM) */
+.app-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 24px 24px 32px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+  text-align: center;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 8px;
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.user-email {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.top-right-actions {
+  display: flex;
+  align-items: center;
+}
+
+.bluetooth-panel {
+  margin-bottom: 22px;
+  padding: 16px;
+  border: 1px solid #dbe3f0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+  text-align: left;
+}
+
+.bluetooth-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.panel-copy {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.telemetry-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d7e2f1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.telemetry-card strong {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.telemetry-card-wide {
+  grid-column: 1 / -1;
+}
+
+.telemetry-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* ARM BUTTON */
+.arm-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.arm-button {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    background 0.2s ease-out;
+}
+
+.arm-button.disarmed {
+  background: radial-gradient(circle at 30% 20%, #4ade80, var(--disarmed-color));
+}
+
+.arm-button.armed {
+  background: radial-gradient(circle at 30% 20%, #fb7185, var(--armed-color));
+}
+
+.arm-button:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.3);
+}
+
+.label-main {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.label-sub {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* STATUS */
+.status-text {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #9ca3af;
+}
+
+.status-indicator.armed {
+  background: #22c55e;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+#map {
+  height: 400px;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.tracking-btn {
+  margin-top: 1rem;
+}
+
+
+.tracking-action {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.tracking-full {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.75rem 1rem;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  border-radius: 12px;
+  background: #f1f3f5;
+  color: #333;
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.tracking-full:hover {
+  background: #e7eaee;
+}
+
+.tracking-hint {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .bluetooth-panel-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .telemetry-card-wide {
+    grid-column: auto;
+  }
+}

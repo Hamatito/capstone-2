@@ -1,0 +1,18 @@
+# Node
+node_modules/
+
+# Vite build output (Codemagic rebuilds this)
+www/
+
+# CocoaPods (Codemagic runs pod install on macOS)
+ios/App/Pods/
+
+# Environment / secrets
+.env
+
+# Firebase config (actual keys)
+firebaseConfig.js
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+{
+  "appId": "com.hamat.bikeguard",
+  "appName": "Bike Guard",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

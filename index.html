@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bike Guard – Login & Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+</head>
+
+<body>
+  <div class="page">
+    <!-- AUTH SECTION -->
+    <section id="authSection" class="auth-wrapper">
+      <div class="auth-card">
+        <h1 class="app-title">Bike Guard</h1>
+        <p class="app-subtitle">Secure your bike with one tap.</p>
+
+        <div class="auth-forms">
+          <!-- Login -->
+          <div class="auth-block">
+            <h2>Login</h2>
+            <form id="loginForm">
+              <label>
+                Email
+                <input type="email" id="loginEmail" required />
+              </label>
+
+              <label>
+                Password
+                <input type="password" id="loginPassword" required />
+              </label>
+
+              <button type="submit" class="btn primary">Log In</button>
+            </form>
+          </div>
+
+          <!-- Sign up -->
+          <div class="auth-block">
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+              <label>
+                Email
+                <input type="email" id="signupEmail" required />
+              </label>
+
+              <label>
+                Password
+                <input type="password" id="signupPassword" required />
+              </label>
+
+              <button type="submit" class="btn secondary">
+                Create Account
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <p id="authError" class="error"></p>
+      </div>
+    </section>
+
+    <!-- APP SECTION (ARM / DISARM) -->
+    <section id="appSection" class="app-wrapper hidden">
+      <main class="card" aria-live="polite">
+        <header class="card-header">
+          <div>
+            <div class="title">Bike Security</div>
+            <div class="user-email">
+              Signed in as: <span id="userEmail"></span>
+            </div>
+          </div>
+
+          <div class="top-right-actions">
+            <button id="logoutBtn" class="btn ghost small">Logout</button>
+          </div>
+        </header>
+
+        <section class="bluetooth-panel" aria-live="polite">
+          <div class="bluetooth-panel-header">
+            <div>
+              <div class="panel-title">Bluetooth Link</div>
+              <p id="bluetoothHint" class="panel-copy">
+                Connect your ESP32 bike lock to start receiving live updates.
+              </p>
+            </div>
+
+            <button id="connectBtn" class="btn primary small" type="button">
+              Connect Bike
+            </button>
+          </div>
+
+          <div class="telemetry-grid">
+            <article class="telemetry-card">
+              <span class="telemetry-label">Connection</span>
+              <strong id="bluetoothState">Not connected</strong>
+            </article>
+
+            <article class="telemetry-card">
+              <span class="telemetry-label">Device</span>
+              <strong id="deviceName">None</strong>
+            </article>
+
+            <article class="telemetry-card telemetry-card-wide">
+              <span class="telemetry-label">Last BLE Message</span>
+              <strong id="liveMessage">Waiting for data...</strong>
+            </article>
+
+            <article class="telemetry-card telemetry-card-wide">
+              <span class="telemetry-label">Last GPS Fix</span>
+              <strong id="liveGps">No GPS update yet.</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="arm-button-wrapper">
+          <button
+            id="armButton"
+            class="arm-button disarmed"
+            aria-pressed="false"
+            aria-label="Arm bike"
+          >
+            <span class="label-main">ARM BIKE</span>
+            <span class="label-sub">Tap to enable alarm</span>
+          </button>
+
+        </section>
+
+        <section>
+          <p id="statusText" class="status-text">
+            Bike is currently <strong>disarmed</strong>.
+          </p>
+
+          <div class="status-badge">
+            <span id="statusIndicator" class="status-indicator"></span>
+            <span id="statusDetail">Motion sensor is off.</span>
+          </div>
+        </section>
+
+        <section class="tracking-action">
+          <button id="trackingBtn" class="btn secondary tracking-full">
+            View Live Tracking
+          </button>
+        </section>
+
+      </main>
+    </section>
+
+    <!-- TRACKING SECTION -->
+    <section id="trackingSection" class="app-wrapper hidden">
+      <main class="card">
+        <header class="card-header">
+          <div class="title">Bike Tracking</div>
+          <button id="backBtn" class="btn ghost small">← Back</button>
+        </header>
+
+        <section>
+          <div id="map"></div>
+          <p class="hint tracking-hint">
+            The map recenters whenever the ESP32 sends a new GPS notification.
+          </p>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- App logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
